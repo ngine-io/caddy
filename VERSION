@@ -12,7 +12,7 @@ CADDY_PLUGIN_SECURITY=v1.8.1
 
 # https://github.com/caddy-dns/infomaniak
 # renovate: datasource=github-tags depName=caddy-dns/infomaniak
-CADDY_PLUGIN_DNS_INFOMANIAK=v1.0.2
+CADDY_PLUGIN_DNS_INFOMANIAK=v1.1.0
 
 # Image revision, bump to rebuild the same caddy version, reset to 1 on caddy bump
 IMAGE_REVISION=1
