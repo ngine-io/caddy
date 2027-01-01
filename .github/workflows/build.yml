@@ -68,6 +68,7 @@ jobs:
             CADDY_PLUGIN_TLSCONSUL=${{ env.CADDY_PLUGIN_TLSCONSUL }}
             CADDY_PLUGIN_SECURITY=${{ env.CADDY_PLUGIN_SECURITY }}
             CADDY_PLUGIN_DNS_INFOMANIAK=${{ env.CADDY_PLUGIN_DNS_INFOMANIAK }}
+            CADDY_PLUGIN_CORAZA=${{ env.CADDY_PLUGIN_CORAZA }}
           cache-from: type=gha,scope=${{ env.PLATFORM_PAIR }}
           cache-to: type=gha,mode=max,scope=${{ env.PLATFORM_PAIR }}
           load: ${{ github.event_name == 'pull_request' }}
@@ -80,7 +81,7 @@ jobs:
         run: |
           docker run --rm "$TEST_IMAGE" caddy version
           modules=$(docker run --rm "$TEST_IMAGE" caddy list-modules)
-          for m in caddy.storage.consul security dns.providers.infomaniak; do
+          for m in caddy.storage.consul security dns.providers.infomaniak http.handlers.waf; do
             echo "$modules" | grep -qx "$m" || { echo "missing module: $m"; exit 1; }
           done
 

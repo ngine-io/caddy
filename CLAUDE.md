@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Builds a custom Caddy Docker image (xcaddy + plugins tlsconsul, caddy-security, dns/infomaniak) for linux/amd64 and linux/arm64 and publishes it to `ghcr.io/ngine-io/caddy`. Ported from gitlab.com/ngine/docker-images/caddy.
+Builds a custom Caddy Docker image (xcaddy + plugins tlsconsul, caddy-security, dns/infomaniak, coraza-caddy) for linux/amd64 and linux/arm64 and publishes it to `ghcr.io/ngine-io/caddy`. Ported from gitlab.com/ngine/docker-images/caddy.
 
 ## How the pieces fit
 
@@ -24,6 +24,7 @@ set -a; source <(grep -E '^[A-Z_]+=' VERSION); set +a
 docker build \
   --build-arg CADDY_IMAGE_TAG --build-arg CADDY_PLUGIN_TLSCONSUL \
   --build-arg CADDY_PLUGIN_SECURITY --build-arg CADDY_PLUGIN_DNS_INFOMANIAK \
+  --build-arg CADDY_PLUGIN_CORAZA \
   -t caddy:test .
-docker run --rm caddy:test caddy list-modules | grep -E 'consul|^security$|infomaniak'
+docker run --rm caddy:test caddy list-modules | grep -E 'consul|^security$|infomaniak|^http.handlers.waf$'
 ```
